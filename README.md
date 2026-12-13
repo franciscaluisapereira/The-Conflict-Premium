@@ -10,7 +10,7 @@ January 2027
 
 This document is a guide for reproducing the results presented in the Work Project "The Conflict Premium: Evidence on the Evolving Role of Armed Conflict in Bilateral Aid Allocation".
 
-All the code is written in Stata. Running `master.do` builds the panel from the raw data (except the UN Comtrade exports, which are included already transformed; see Section 3) and reproduces every table and figure in the main text and in the Appendix, except Figures 1b and A1b (see Section 5).
+All the code is written in **Stata**. Running `master.do` builds the panel from the raw data (except the UN Comtrade exports, which are included already transformed; see Section 3) and reproduces every table and figure in the main text and in the Appendix, except Figures 1b and A1b (see Section 5).
 
 ## 2) General folder structure
 
@@ -31,7 +31,7 @@ To reproduce the results, set the global `ROOT` at the top of `master.do` to the
 - **UCDP/PRIO Armed Conflict Dataset v26.1 and UCDP Battle-Related Deaths Dataset:** used to build the conflict (25+ battle-related deaths) and war (1,000+) dummies and the number of battle-related deaths. Public, downloaded from the UCDP Dataset Download Center on 23 September, 2026. Saved in `Data/Conflict/source`.
 - **World Bank World Development Indicators:** GDP per capita (constant 2015 US$, NY.GDP.PCAP.KD) and total population (SP.POP.TOTL). Public (CC BY 4.0). Saved in `Data/Recipient need/source` and `Data/Population/source`.
 - **V-Dem Country-Year Dataset v16:** electoral democracy index (`v2x_polyarchy`). Public (CC BY-SA 4.0). Saved in `Data/Intitutional Framework/source`.
-- **UN Comtrade:** exports from each donor to each recipient, all commodities. The original records cannot be redistributed, so the package includes only the transformed data, `Data/Commercial Ties/data_clean/exports_clean_.dta` (exports by donor, recipient and year), and `master.do` skips `06_commercial_cleaning.do` when the raw files are not in `Data/Commercial Ties/source`. To rebuild the transformed data from the raw records, download the annual bilateral exports of the 33 donors (1998-2025) from UN Comtrade and save them in `Data/Commercial Ties/source` as `TradeData_1998_2001.csv`, `TradeData_2002_2005.csv`, ..., `TradeData_2022_2025.csv` (one file per four years, because of the download limit).
+- **UN Comtrade:** exports from each donor to each recipient, all commodities. The original records cannot be redistributed, so the package includes only the transformed data, `Data/Commercial Ties/data_clean/exports_clean_.dta` (exports by donor, recipient and year), and `master.do` skips `06_commercial_cleaning.do` when the raw files are not in `Data/Commercial Ties/source`. To rebuild the transformed data from the raw records, download the annual bilateral exports of the 33 donors (1998-2025) from UN Comtrade and save them in `Data/Commercial Ties/source` as `TradeData_1998_2001.csv`, `TradeData_2002_2005.csv`, ..., `TradeData_2022_2025.csv` (one file per two years, because of UN Comtrade's limit on records per download).
 
 ## 4) Routines description
 
